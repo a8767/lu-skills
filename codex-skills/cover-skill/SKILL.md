@@ -1,6 +1,6 @@
 ---
 name: cover-skill
-description: Use for the owner's personal creator-content thumbnails and covers for short video, Bilibili, Douyin, WeChat, or similar platforms from a title, summary, established real portrait, kangaroo IP, product Logo, screenshot, or app reference. It enforces the owner's visual signature, runs a four-concept selection stage, then five responsive platform ratios. Do not use for generic clients, book or album covers, slide title pages, generic posters or social cards, article body illustrations, document headers, website hero art, or unrelated image edits unless the user explicitly invokes cover-skill and accepts the personal-signature rules.
+description: "Create the owner's personal creator-content covers using their portrait, kangaroo IP and established visual signature. Use for their platform thumbnails and covers, or an explicit cover-skill request; not general client design or article illustrations."
 ---
 
 # Cover Skill

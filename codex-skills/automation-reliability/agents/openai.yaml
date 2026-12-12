@@ -1,0 +1,4 @@
+interface:
+  display_name: "自动化可靠性"
+  short_description: "核对批次幂等性、未知回执和并发写入，确定安全续跑点"
+  default_prompt: "使用 $automation-reliability 检查本批次中断后的回执与并发风险，只给出可复核的续跑计划，暂不重提。"

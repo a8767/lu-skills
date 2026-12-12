@@ -1,0 +1,4 @@
+interface:
+  display_name: "重复任务工具化"
+  short_description: "将重复人工操作做成可复用工具，先对照样本，再验证预演与重跑"
+  default_prompt: "使用 $automation-tool-builder 把这套重复操作整理成可复用工具，先找现有入口，再用一个样本和一次预演核对。"

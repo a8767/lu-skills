@@ -1,6 +1,6 @@
 ---
 name: viral-topic
-description: Route viral topic discovery across platform-specific account-growth skills. Use when the user asks for 起号选题, low-follower viral references, recent viral content, cross-platform topic mining, or does not specify whether to search WeChat, X, Bilibili, or YouTube.
+description: Route viral topic discovery across platform-specific account-growth skills. Use when the user asks for 起号选题, low-follower viral references, recent viral content, cross-platform topic mining, or does not specify whether to search WeChat, X, Bilibili, or YouTube. 抖音/小红书适配器未实现；这些平台的榜单或精选采集应使用已核实的项目脚本或浏览器方案。
 ---
 
 # Viral Topic

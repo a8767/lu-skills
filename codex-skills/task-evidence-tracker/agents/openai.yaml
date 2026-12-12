@@ -1,0 +1,4 @@
+interface:
+  display_name: "任务证据追踪"
+  short_description: "为派单和长任务保留决策依据、验证结果、阻塞与安全续跑点"
+  default_prompt: "使用 $task-evidence-tracker 从现有记录整理本批次的关键决定、验证证据、阻塞和下一步，区分已验证和待核实。"

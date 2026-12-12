@@ -1,0 +1,6 @@
+interface:
+  display_name: 纸质画报风格
+  short_description: 按明确的纸质画报风格需求处理原始素材并保留创作主体特征
+  default_prompt: 使用 $shijing-paper-zine 处理我明确指定的任务，先确认所需输入和依赖。
+policy:
+  allow_implicit_invocation: false

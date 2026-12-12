@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目接手与追溯"
+  short_description: "追踪历史决策、实际调用链和部署差异，为接手项目确定安全起点"
+  default_prompt: "使用 $project-investigator 只读核实这个项目的实际入口、关键决策、最近一次有效验收和安全续跑点。"

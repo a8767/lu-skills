@@ -9,6 +9,8 @@ Use this skill to find B站 videos that significantly outperform the UP主's fol
 
 ## Quick Start
 
+先在选定的 Python 环境中确认 requests 可用，并运行脚本的 --help。Windows 用户也可选用已具备该依赖的 WSL 环境。
+
 Run the bundled script from this skill directory:
 
 ```bash

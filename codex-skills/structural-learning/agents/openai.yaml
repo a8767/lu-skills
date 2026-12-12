@@ -1,0 +1,4 @@
+interface:
+  display_name: "经验固化"
+  short_description: "把反复发生的错误转成可复现测试、校验或业务约束，并验证防回归效果"
+  default_prompt: "使用 $structural-learning 从这次重复错误中提取一条已确认的规则，给出能防止复发的最小改动和反例。"

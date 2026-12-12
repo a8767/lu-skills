@@ -1,6 +1,7 @@
 ---
 name: task-harness
-description: 将需求拆解为结构化任务清单，生成长时运行 Agent 的任务管理系统。适用于“拆解任务”“任务清单”“任务管理”“进度追踪”“跨会话协作”；不用于初始化代理框架、命令或 hooks，后者使用 harness-engineering-claude。
+description: "为跨会话、长时运行的 Agent 项目建立持久任务清单与进度文件。用于明确要求持续任务追踪；一次性待办、小改代码和普通需求拆解不触发。"
+
 argument-hint: "[项目名称] [需求描述]"
 disable-model-invocation: false
 user-invocable: true
@@ -17,9 +18,9 @@ user-invocable: true
 - 大型需求需要拆解为多个子任务
 - 项目需要跨多个 Agent 会话持续开发
 - 需要跟踪功能完成进度（已完成 / 未完成）
-- 用户说“拆解任务”、“任务清单”、“任务管理”、“进度追踪”或“创建任务清单”
+- 用户明确要求为长期 Agent 工作创建持久任务与进度文件；单纯要求列待办或拆解需求不触发本流程
 
-不用于创建代理角色、Slash 命令或 hooks；那是 `harness-engineering-claude` 的职责。
+不用于创建代理角色、Slash 命令或 hooks。
 
 ## 核心流程
 
@@ -50,9 +51,9 @@ user-invocable: true
 
 先展示拟创建或修改的文件清单，并确认目标项目目录。未得到确认时，只交付任务清单草案，不写入文件。
 
-### Step 4: 生成 4 个 Harness 文件
+### Step 4: 复用已有文件，按需补充 Harness 文件
 
-在项目根目录生成以下文件：
+以下是可选文件示例；已有任务与进度文件满足需求时直接复用，不重复建立第二套状态源：
 
 #### `feature_list.json` — 任务清单（唯一真相来源）
 
@@ -90,7 +91,7 @@ user-invocable: true
 
 #### `init.sh` — 环境初始化脚本
 
-每个新会话开始时运行，5 秒内恢复全部上下文。
+仅在项目确有初始化需求、脚本内容及副作用已核实且获准执行时使用；纯文本审查或仅恢复上下文时直接读取进度文件，不运行脚本，不承诺固定恢复时长。
 
 完整模板见 [references/templates/init.sh](references/templates/init.sh)
 
@@ -106,7 +107,7 @@ user-invocable: true
 
 ### Step 6: 首次验证
 
-在可用 shell 中运行 `init.sh`（Windows 环境可使用 Git Bash、WSL，或改为等价的 PowerShell 脚本），确认：
+仅当本次创建或修改了已获准执行的初始化脚本时，在适配当前系统的 shell 中验证；只读审查不运行。确认：
 - 脚本可正常执行
 - feature_list.json 解析正确
 - 进度统计准确显示
@@ -121,26 +122,26 @@ user-invocable: true
 ## Agent 工作流（每个会话）
 
 ```
-1. bash init.sh                    ← 5 秒上下文恢复
+1. Read existing task/progress files ← 按需恢复上下文，不自动运行初始化
 2. Read progress.txt               ← 理解之前做了什么、为什么
 3. Read feature_list.json          ← 找到优先级最高的未完成功能
-4. Pick 1~2 features               ← 不要贪多，增量推进是关键
+4. Pick next ready feature         ← 选择当前请求范围内、已授权且依赖就绪的一项
 5. Execute the feature's steps     ← 严格按步骤执行
 6. Verify                          ← 必须实际验证，不要假设
 7. Update feature_list.json        ← 只改 passes: false → true
 8. git commit                      ← 若项目为 Git 仓库，且用户允许提交
 9. git push                        ← 仅在已有远程且用户要求同步时
-10. Append progress.txt            ← 记录本次会话的工作
+10. Append progress.txt            ← 记录该项结果；继续下一项已授权且依赖就绪的工作，直到当前请求完成或无可继续事项
 ```
 
 ## 严格规则
 
 - **只修改 `passes` 字段**：在 feature_list.json 中，只将 `passes` 从 `false` 改为 `true`。永远不要删除功能、编辑描述、修改优先级或重组 JSON。
-- **一次一个功能**：除非功能非常小（例如改一个常量），否则每个会话只做一个功能。
+- **一次验证一个功能**：一次实现并验证一个功能，记录结果后继续当前请求范围内的下一个已授权功能。不得把批次大小当作会话结束条件，也不得擅自执行任务清单中本次请求未授权的其他功能。
 - **Git 操作按项目能力执行**：没有 Git 仓库或远程时，保留清晰的进度日志；提交或推送前遵守用户的变更授权。
 - **必须验证后再标记完成**：阅读代码、运行 dev server 或检查输出。不要信任假设。
-- **必须更新 progress.txt**：会话结束时更新进度日志，让下一个会话有完整上下文。
-- **遇到阻塞时停止**：在 progress.txt 中记录阻塞原因并停止。不要默默绕过问题。
+- **维护既有进度文件**：在有实质进展且允许写入时更新项目现有日志；不为满足模板重复创建 progress.txt。
+- **按依赖处理阻塞**：在 progress.txt 中记录受阻项、原因和恢复条件，暂停该项及依赖它的工作；先核查依赖关系，再继续独立且已授权的事项。依赖关系不明时先核实或询问，不擅自假定独立。用户要求整体暂停或存在影响全部工作的风险时，停止整体工作；不得把部分完成写成全部完成。
 
 ## 文件间关系
 

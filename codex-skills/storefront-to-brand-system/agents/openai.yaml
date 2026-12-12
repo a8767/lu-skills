@@ -1,0 +1,6 @@
+interface:
+  display_name: 实体店品牌设计
+  short_description: 根据实体店照片和业务需求设计品牌视觉与店铺应用方案
+  default_prompt: 使用 $storefront-to-brand-system 处理我明确指定的任务，先确认所需输入和依赖。
+policy:
+  allow_implicit_invocation: false

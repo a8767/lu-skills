@@ -1,6 +1,6 @@
 ---
 name: multi-agent-image
-description: Use for complex raster-image work that benefits from a design compiler: multiple creative directions, prompt packages, batch variants, or style-consistent series. For a one-off image use imagegen; for explicit APIMart 2K/4K or reference-image work use apimart-image-gen.
+description: "Use for complex raster-image work that benefits from a design compiler: multiple creative directions, prompt packages, batch variants, or style-consistent series. For a one-off image use imagegen; for explicit APIMart 2K/4K or reference-image work use apimart-image-gen."
 version: 3.0.0
 author: Agent Skill maintainers
 license: MIT

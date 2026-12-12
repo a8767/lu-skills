@@ -1,6 +1,7 @@
 ---
 name: aihot
-description: 查询 AIHOT 的中文 AI 资讯、精选、当前热点和日报。用户询问今天或最近的 AI 新闻、AI 圈动态、大模型或产品发布、OpenAI／Anthropic／Google 最新消息、AI 论文、AI 日报、AIHOT 精选、当前最热事件，或需要同步当前全部精选时使用。必须通过 aihot.news 的匿名只读 API 获取当前数据，不凭训练记忆回答新闻；不需要 API Key 或 MCP server。
+description: "通过 AIHOT 匿名只读 API 查询中文 AI 资讯、精选与日报。用于 AIHOT 查询或近期 AI 新闻汇总；具体产品用法、代码问题与论文专项研究不自动转为资讯汇总。"
+
 license: MIT. See LICENSE
 metadata:
   author: Virxact
